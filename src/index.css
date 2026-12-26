@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f3efe6;
+    color: #26231f;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.24);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.42);
+}
+
+/* CodeMirror 6 warm paper styling & tricolor provenance highlights */
+.nian-cm .cm-editor {
+  height: 100%;
+  background: transparent;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", Inter, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.92;
+  color: #2c2824;
+  outline: none !important;
+}
+
+.nian-cm .cm-scroller {
+  overflow-y: auto;
+  padding: 4px 2px 32px 2px;
+}
+
+.nian-cm .cm-content {
+  caret-color: #1f1d1a;
+  padding: 0;
+}
+
+.nian-cm .cm-line {
+  padding: 2px 0;
+}
+
+.nian-cm .cm-focused {
+  outline: none !important;
+}
+
+.nian-cm .cm-selectionBackground {
+  background-color: rgba(232, 168, 56, 0.28) !important;
+}
+
+.nian-cm .cm-activeLine {
+  background-color: transparent;
+}
+
+/* Provenance highlight styles (matching warm paper architectural workbench) */
+.nian-cm.prov-visible .prov-human {
+  background-color: rgba(247, 224, 146, 0.46);
+  border-bottom: 1.5px solid rgba(229, 169, 59, 0.55);
+  border-radius: 2px;
+  padding: 1px 0;
+}
+
+.nian-cm.prov-visible .prov-ai {
+  background-color: rgba(209, 230, 252, 0.56);
+  border-bottom: 1.5px solid rgba(74, 137, 199, 0.55);
+  color: #1d4e89;
+  border-radius: 2px;
+  padding: 1px 0;
+}
+
+.nian-cm.prov-visible .prov-co {
+  background-color: rgba(232, 214, 250, 0.55);
+  border-bottom: 1.5px solid rgba(147, 100, 199, 0.58);
+  color: #5b2d90;
+  border-radius: 2px;
+  padding: 1px 0;
+}
+
+/* Filter dimming when user clicks one provenance pill */
+.nian-cm.prov-filter-human .prov-ai,
+.nian-cm.prov-filter-human .prov-co {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  color: #a8a29e !important;
+}
+.nian-cm.prov-filter-ai .prov-human,
+.nian-cm.prov-filter-ai .prov-co {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  color: #a8a29e !important;
+}
+.nian-cm.prov-filter-co .prov-human,
+.nian-cm.prov-filter-co .prov-ai {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  color: #a8a29e !important;
+}
+
+/* Markdown heading styling inside editor */
+.nian-cm .cm-md-h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f1d1a;
+  line-height: 2.2;
+}
+.nian-cm .cm-md-h2 {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #1f1d1a;
+  line-height: 2.1;
+}
+.nian-cm .cm-md-h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #2e2a25;
+}
